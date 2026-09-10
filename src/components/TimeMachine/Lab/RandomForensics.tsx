@@ -8,9 +8,9 @@ import { monobitTest, runsTest, chiSquareBytes, toBits, parseHexLoose } from '@/
 
 interface Report {
   bytes: number;
-  monobit: { p: number; ones: number; zeros: number };
-  runs: { p: number; runs: number };
-  chi: { chi2: number; p: number };
+  monobit: { pValue: number; ones: number; zeros: number };
+  runs: { pValue: number; runs: number; applicable: boolean };
+  chi: { chi: number; normalized: number };
 }
 
 export function RandomForensics() {
