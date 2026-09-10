@@ -45,7 +45,7 @@ export function ShamirVault() {
     }
   };
 
-  const ok = restored && restored === parseHexLoose(secret) && bytesToHex(parseHexLoose(secret)) === restored;
+  const ok = !!restored && restored === bytesToHex(parseHexLoose(secret));
 
   return (
     <Card className="border-crypto-gold/30 bg-card/60 backdrop-blur">

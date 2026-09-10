@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Clock, Atom, ArrowLeft, LayoutDashboard, BookOpen } from 'lucide-react';
+import { Clock, Atom, ArrowLeft, LayoutDashboard, BookOpen, FlaskConical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PersonalSignature } from './PersonalSignature';
@@ -45,6 +45,16 @@ import { NexusMathExplorer } from './NexusMathExplorer';
 import { ApexForensics } from './ApexForensics';
 import { RealityRadar } from './RealityRadar';
 import { LogisticMapSim, ShannonEntropySim, BirthdayAttackSim } from './InteractiveSimulations';
+import { KangarooEstimator } from './Lab/KangarooEstimator';
+import { VanityForge } from './Lab/VanityForge';
+import { SegwitTaprootLab } from './Lab/SegwitTaprootLab';
+import { ShamirVault } from './Lab/ShamirVault';
+import { MerkleProofLab } from './Lab/MerkleProofLab';
+import { SignatureLab } from './Lab/SignatureLab';
+import { PrimeFactorLab } from './Lab/PrimeFactorLab';
+import { ContinuedFractionLab } from './Lab/ContinuedFractionLab';
+import { RandomForensics } from './Lab/RandomForensics';
+import { CollatzChronograph } from './Lab/CollatzChronograph';
 import { type PersonalSignature as SignatureType } from '@/lib/time-machine-utils';
 
 interface TimeMachineProps {
@@ -87,7 +97,7 @@ export function TimeMachine({ onBack }: TimeMachineProps) {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-3 lg:grid-cols-6">
+        <TabsList className="grid w-full grid-cols-4 lg:grid-cols-7">
           <TabsTrigger value="dashboard" className="flex items-center gap-2">
             <LayoutDashboard className="w-4 h-4" />
             <span className="hidden sm:inline">Command Center</span>
@@ -102,7 +112,36 @@ export function TimeMachine({ onBack }: TimeMachineProps) {
           <TabsTrigger value="crypto">Krypto</TabsTrigger>
           <TabsTrigger value="physics">Physik</TabsTrigger>
           <TabsTrigger value="math">Mathe & KI</TabsTrigger>
+          <TabsTrigger value="lab" className="flex items-center gap-1">
+            <FlaskConical className="w-4 h-4" />
+            <span>Labor</span>
+          </TabsTrigger>
         </TabsList>
+
+        {/* LAB TAB — 10 neue Werkzeuge */}
+        <TabsContent value="lab" className="mt-6 space-y-6">
+          <div className="bg-crypto-green/5 border border-crypto-green/20 rounded-lg p-4">
+            <h3 className="text-sm font-display text-crypto-green uppercase tracking-wider mb-1">
+              Labor — 10 Werkzeuge
+            </h3>
+            <p className="text-[10px] text-muted-foreground">
+              Aufwandsschätzung, Adressformate, Schlüsselteilung, Signaturen, Zahlentheorie und
+              Zufallsprüfung — alles rechnet echt im Browser.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <KangarooEstimator />
+            <VanityForge />
+            <SegwitTaprootLab />
+            <ShamirVault />
+            <MerkleProofLab />
+            <SignatureLab />
+            <PrimeFactorLab />
+            <ContinuedFractionLab />
+            <RandomForensics />
+            <CollatzChronograph />
+          </div>
+        </TabsContent>
 
         {/* DASHBOARD TAB - Command Center */}
         <TabsContent value="dashboard" className="mt-6">
