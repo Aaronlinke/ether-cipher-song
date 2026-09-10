@@ -45,6 +45,16 @@ import { NexusMathExplorer } from './NexusMathExplorer';
 import { ApexForensics } from './ApexForensics';
 import { RealityRadar } from './RealityRadar';
 import { LogisticMapSim, ShannonEntropySim, BirthdayAttackSim } from './InteractiveSimulations';
+import { KangarooEstimator } from './Lab/KangarooEstimator';
+import { VanityForge } from './Lab/VanityForge';
+import { SegwitTaprootLab } from './Lab/SegwitTaprootLab';
+import { ShamirVault } from './Lab/ShamirVault';
+import { MerkleProofLab } from './Lab/MerkleProofLab';
+import { SignatureLab } from './Lab/SignatureLab';
+import { PrimeFactorLab } from './Lab/PrimeFactorLab';
+import { ContinuedFractionLab } from './Lab/ContinuedFractionLab';
+import { RandomForensics } from './Lab/RandomForensics';
+import { CollatzChronograph } from './Lab/CollatzChronograph';
 import { type PersonalSignature as SignatureType } from '@/lib/time-machine-utils';
 
 interface TimeMachineProps {
