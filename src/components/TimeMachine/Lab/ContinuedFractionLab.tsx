@@ -56,10 +56,10 @@ export function ContinuedFractionLab() {
                 >
                   <span className="text-muted-foreground">#{i + 1}</span>
                   <span className="text-crypto-blue break-all">
-                    {c.n.toString()} / {c.d.toString()}
+                    {c.p.toString()} / {c.q.toString()}
                   </span>
                   <span className="text-muted-foreground">
-                    {(Number(c.n) / Number(c.d)).toPrecision(12)}
+                    {(Number(c.p) / Number(c.q)).toPrecision(12)}
                   </span>
                 </div>
               ))}
