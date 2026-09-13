@@ -81,20 +81,27 @@ export function RandomForensics() {
             </Badge>
             <div className="flex justify-between border-b border-border/20 py-1">
               <span className="text-muted-foreground">Monobit (1/0: {report.monobit.ones}/{report.monobit.zeros})</span>
-              <span className={tone(report.monobit.p)}>
-                p={report.monobit.p.toFixed(4)} · {verdict(report.monobit.p)}
+              <span className={tone(report.monobit.pValue)}>
+                p={report.monobit.pValue.toFixed(4)} · {verdict(report.monobit.pValue)}
               </span>
             </div>
             <div className="flex justify-between border-b border-border/20 py-1">
               <span className="text-muted-foreground">Runs ({report.runs.runs})</span>
-              <span className={tone(report.runs.p)}>
-                p={report.runs.p.toFixed(4)} · {verdict(report.runs.p)}
+              <span className={tone(report.runs.pValue)}>
+                p={report.runs.pValue.toFixed(4)} · {verdict(report.runs.pValue)}
               </span>
             </div>
             <div className="flex justify-between py-1">
-              <span className="text-muted-foreground">Chi² Bytes ({report.chi.chi2.toFixed(1)})</span>
-              <span className={tone(report.chi.p)}>
-                p={report.chi.p.toFixed(4)} · {verdict(report.chi.p)}
+              <span className="text-muted-foreground">Chi² Bytes ({report.chi.chi.toFixed(1)})</span>
+              <span
+                className={
+                  report.chi.normalized > 0.7 && report.chi.normalized < 1.4
+                    ? 'text-crypto-green'
+                    : 'text-destructive'
+                }
+              >
+                χ²/df={report.chi.normalized.toFixed(3)} ·{' '}
+                {report.chi.normalized > 0.7 && report.chi.normalized < 1.4 ? 'unauffällig' : 'auffällig'}
               </span>
             </div>
           </div>
