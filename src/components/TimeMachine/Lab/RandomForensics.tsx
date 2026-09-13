@@ -81,7 +81,7 @@ export function RandomForensics() {
             </Badge>
             <div className="flex justify-between border-b border-border/20 py-1">
               <span className="text-muted-foreground">Monobit (1/0: {report.monobit.ones}/{report.monobit.zeros})</span>
-              <span className={tone(report.monobit.p)}>
+              <span className={tone(report.monobit.pValue)}>
                 p={report.monobit.pValue.toFixed(4)} · {verdict(report.monobit.pValue)}
               </span>
             </div>
