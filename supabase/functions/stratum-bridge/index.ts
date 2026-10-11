@@ -152,8 +152,8 @@ async function openSessionAt(pool: { host: string; port: number }, worker: strin
   };
 
   const subId = await send(s, 'mining.subscribe', ['project-omega/1.0']);
-  const sub = await readUntil(s, (m) => m.id === subId);
-  if (!sub || sub.error) throw new Error('mining.subscribe fehlgeschlagen: ' + JSON.stringify(sub?.error ?? 'timeout'));
+  const sub = await readUntil(s, (m) => m.id === subId, 8000);
+  if (!sub || sub.error) { try { conn.close(); } catch { /* noop */ } throw new Error('mining.subscribe fehlgeschlagen: ' + JSON.stringify(sub?.error ?? 'timeout')); }
   s.extranonce1 = sub.result?.[1] ?? '';
   s.extranonce2_size = Number(sub.result?.[2]) || 4;
 
@@ -245,6 +245,6 @@ Deno.serve(async (req) => {
 
     return json({ error: 'Unbekannte action. Erlaubt: connect | poll | submit | disconnect' }, 400);
   } catch (e) {
-    return json({ error: e instanceof Error ? e.message : String(e) }, 500);
+    return json({ ok: false, error: e instanceof Error ? e.message : String(e) }, 200);
   }
 });
