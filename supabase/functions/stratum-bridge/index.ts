@@ -116,9 +116,26 @@ async function readUntil(
   return null;
 }
 
+/** Probiert den gewünschten Pool zuerst, dann alle anderen Endpunkte (3333 / 443, EU / Global). */
 async function openSession(poolKey: string, worker: string): Promise<Session> {
-  const pool = POOLS[poolKey] ?? POOLS['solo.ckpool.org'];
-  const conn = await Deno.connect({ hostname: pool.host, port: pool.port });
+  const first = POOLS[poolKey] ?? POOLS['solo.ckpool.org'];
+  const order = [first, ...Object.values(POOLS).filter((p) => p !== first)];
+  const errors: string[] = [];
+  for (const pool of order) {
+    try {
+      return await openSessionAt(pool, worker);
+    } catch (e) {
+      errors.push(`${pool.host}:${pool.port} → ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+  throw new Error('Kein Pool erreichbar. ' + errors.join(' | '));
+}
+
+async function openSessionAt(pool: { host: string; port: number }, worker: string): Promise<Session> {
+  const conn = await Promise.race([
+    Deno.connect({ hostname: pool.host, port: pool.port }),
+    new Promise<never>((_, rej) => setTimeout(() => rej(new Error('connect timeout')), 6000)),
+  ]);
   const s: Session = {
     conn,
     reader: conn.readable.getReader(),
@@ -135,8 +152,8 @@ async function openSession(poolKey: string, worker: string): Promise<Session> {
   };
 
   const subId = await send(s, 'mining.subscribe', ['project-omega/1.0']);
-  const sub = await readUntil(s, (m) => m.id === subId);
-  if (!sub || sub.error) throw new Error('mining.subscribe fehlgeschlagen: ' + JSON.stringify(sub?.error ?? 'timeout'));
+  const sub = await readUntil(s, (m) => m.id === subId, 8000);
+  if (!sub || sub.error) { try { conn.close(); } catch { /* noop */ } throw new Error('mining.subscribe fehlgeschlagen: ' + JSON.stringify(sub?.error ?? 'timeout')); }
   s.extranonce1 = sub.result?.[1] ?? '';
   s.extranonce2_size = Number(sub.result?.[2]) || 4;
 
@@ -228,6 +245,6 @@ Deno.serve(async (req) => {
 
     return json({ error: 'Unbekannte action. Erlaubt: connect | poll | submit | disconnect' }, 400);
   } catch (e) {
-    return json({ error: e instanceof Error ? e.message : String(e) }, 500);
+    return json({ ok: false, error: e instanceof Error ? e.message : String(e) }, 200);
   }
 });
