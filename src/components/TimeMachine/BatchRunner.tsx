@@ -139,7 +139,7 @@ function countBits(n: bigint): number {
 export function BatchRunner() {
   const [running, setRunning] = useState(false);
   const [batchSize, setBatchSize] = useState(1000);
-  const [targetPuzzle, setTargetPuzzle] = useState('66');
+  const [targetPuzzle, setTargetPuzzle] = useState('71');
   const [minScore, setMinScore] = useState(0.6);
   const [saveToDb, setSaveToDb] = useState(true);
   const [h0, setH0] = useState('-4.256');
