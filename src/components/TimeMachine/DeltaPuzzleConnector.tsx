@@ -149,7 +149,7 @@ interface ConnectorResult {
 }
 
 export function DeltaPuzzleConnector() {
-  const [selectedPuzzle, setSelectedPuzzle] = useState('66');
+  const [selectedPuzzle, setSelectedPuzzle] = useState(String(PUZZLES[0].id));
   const [constraints, setConstraints] = useState(
     CONNECTOR_CONSTRAINTS.map(c => ({ ...c }))
   );
@@ -165,7 +165,7 @@ export function DeltaPuzzleConnector() {
     setLogs(prev => [...prev.slice(-60), `[${new Date().toLocaleTimeString()}] ${msg}`]);
   }, []);
 
-  const puzzle = PUZZLES.find(p => p.id === parseInt(selectedPuzzle))!;
+  const puzzle = (PUZZLES.find(p => p.id === parseInt(selectedPuzzle)) ?? PUZZLES[0]);
   const activeConstraints = constraints.filter(c => c.enabled);
   const totalReduction = activeConstraints.reduce((s, c) => s + c.reductionBits, 0);
   const effectiveBits = puzzle.bits - totalReduction;

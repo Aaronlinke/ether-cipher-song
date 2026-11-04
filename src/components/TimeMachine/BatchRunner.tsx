@@ -57,13 +57,8 @@ function srilIterate(H0: number, N0: number, G0: number, steps: number) {
 // Kandidaten-Generator aus SRIL-Trajektorie
 function generateCandidates(traj: { H: number; N: number; G: number }[], puzzleNum: number): Candidate[] {
   // Puzzle-spezifische Ranges
-  const ranges: Record<number, { min: bigint; max: bigint }> = {
-    66: { min: BigInt('0x20000000000000000'), max: BigInt('0x3ffffffffffffffff') },
-    67: { min: BigInt('0x40000000000000000'), max: BigInt('0x7ffffffffffffffff') },
-    68: { min: BigInt('0x80000000000000000'), max: BigInt('0xfffffffffffffffff') },
-    70: { min: BigInt('0x200000000000000000'), max: BigInt('0x3fffffffffffffffff') },
-  };
-  const range = ranges[puzzleNum] ?? ranges[66];
+  const bits = Number.isFinite(puzzleNum) && puzzleNum > 1 ? puzzleNum : 71;
+  const range = { min: 1n << BigInt(bits - 1), max: (1n << BigInt(bits)) - 1n };
 
   const candidates: Candidate[] = [];
 
@@ -139,7 +134,7 @@ function countBits(n: bigint): number {
 export function BatchRunner() {
   const [running, setRunning] = useState(false);
   const [batchSize, setBatchSize] = useState(1000);
-  const [targetPuzzle, setTargetPuzzle] = useState('66');
+  const [targetPuzzle, setTargetPuzzle] = useState('71');
   const [minScore, setMinScore] = useState(0.6);
   const [saveToDb, setSaveToDb] = useState(true);
   const [h0, setH0] = useState('-4.256');
@@ -281,7 +276,7 @@ export function BatchRunner() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {[66, 67, 68, 70].map(n => (
+                {[71, 72, 73, 74, 76, 77, 78, 79].map(n => (
                   <SelectItem key={n} value={String(n)}>Puzzle #{n}</SelectItem>
                 ))}
               </SelectContent>
