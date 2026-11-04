@@ -276,7 +276,7 @@ export function BatchRunner() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {[66, 67, 68, 70].map(n => (
+                {[71, 72, 73, 74, 76, 77, 78, 79].map(n => (
                   <SelectItem key={n} value={String(n)}>Puzzle #{n}</SelectItem>
                 ))}
               </SelectContent>
