@@ -57,13 +57,8 @@ function srilIterate(H0: number, N0: number, G0: number, steps: number) {
 // Kandidaten-Generator aus SRIL-Trajektorie
 function generateCandidates(traj: { H: number; N: number; G: number }[], puzzleNum: number): Candidate[] {
   // Puzzle-spezifische Ranges
-  const ranges: Record<number, { min: bigint; max: bigint }> = {
-    66: { min: BigInt('0x20000000000000000'), max: BigInt('0x3ffffffffffffffff') },
-    67: { min: BigInt('0x40000000000000000'), max: BigInt('0x7ffffffffffffffff') },
-    68: { min: BigInt('0x80000000000000000'), max: BigInt('0xfffffffffffffffff') },
-    70: { min: BigInt('0x200000000000000000'), max: BigInt('0x3fffffffffffffffff') },
-  };
-  const range = ranges[puzzleNum] ?? ranges[66];
+  const bits = Number.isFinite(puzzleNum) && puzzleNum > 1 ? puzzleNum : 71;
+  const range = { min: 1n << BigInt(bits - 1), max: (1n << BigInt(bits)) - 1n };
 
   const candidates: Candidate[] = [];
 
