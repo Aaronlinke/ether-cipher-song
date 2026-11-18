@@ -73,9 +73,9 @@ export function WalletAnalyzer() {
   const healthColor = totals.health.score >= 75 ? 'text-crypto-green' : totals.health.score >= 45 ? 'text-crypto-gold' : 'text-destructive';
 
   return (
-    <Card className="border-crypto-cyan/30 bg-card/60 backdrop-blur">
+    <Card className="border-crypto-blue/30 bg-card/60 backdrop-blur">
       <CardHeader className="pb-3">
-        <CardTitle className="font-display text-crypto-cyan flex items-center gap-2 text-base">
+        <CardTitle className="font-display text-crypto-blue flex items-center gap-2 text-base">
           <Wallet className="w-4 h-4" /> Wallet-Analyse — Bitcoin Core & Blockchain
         </CardTitle>
         <p className="text-[10px] text-muted-foreground">
@@ -93,11 +93,11 @@ export function WalletAnalyzer() {
           {/* ---------- DATEI ---------- */}
           <TabsContent value="file" className="space-y-4 mt-4">
             <label
-              className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-crypto-cyan/30 rounded-lg p-6 cursor-pointer hover:bg-crypto-cyan/5"
+              className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-crypto-blue/30 rounded-lg p-6 cursor-pointer hover:bg-crypto-blue/5"
               onDragOver={e => e.preventDefault()}
               onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) onFile(f); }}
             >
-              {busyFile ? <Loader2 className="w-6 h-6 animate-spin text-crypto-cyan" /> : <Upload className="w-6 h-6 text-crypto-cyan" />}
+              {busyFile ? <Loader2 className="w-6 h-6 animate-spin text-crypto-blue" /> : <Upload className="w-6 h-6 text-crypto-blue" />}
               <span className="text-xs">wallet.dat, SQLite-Wallet oder Export hierher ziehen oder antippen</span>
               <input type="file" className="hidden" onChange={e => { const f = e.target.files?.[0]; if (f) onFile(f); e.target.value = ''; }} />
             </label>
@@ -107,7 +107,7 @@ export function WalletAnalyzer() {
                 <div className="flex flex-wrap gap-2 items-center">
                   <Badge variant="outline">{file.name}</Badge>
                   <Badge variant="outline">{(file.size / 1024).toFixed(1)} KB</Badge>
-                  <Badge className="bg-crypto-cyan/20 text-crypto-cyan">{file.format}</Badge>
+                  <Badge className="bg-crypto-blue/20 text-crypto-blue">{file.format}</Badge>
                   <Badge variant={file.encrypted ? 'default' : 'destructive'}>{file.encrypted ? 'Verschlüsselt' : 'Nicht verschlüsselt'}</Badge>
                   <Button size="sm" variant="ghost" className="ml-auto h-7" onClick={() => download('wallet-bericht.json', file)}>
                     <Download className="w-3 h-3 mr-1" />Bericht
@@ -128,7 +128,7 @@ export function WalletAnalyzer() {
                     ['Schlüssel-Einträge', file.privateMaterial.privateRecords],
                   ].map(([k, v]) => (
                     <div key={k} className="p-2 rounded bg-muted/30 text-center">
-                      <div className="text-lg font-display text-crypto-cyan">{v}</div>
+                      <div className="text-lg font-display text-crypto-blue">{v}</div>
                       <div className="text-[10px] text-muted-foreground">{k}</div>
                     </div>
                   ))}
@@ -158,7 +158,7 @@ export function WalletAnalyzer() {
                   </div>
                   <div className="flex h-5 rounded overflow-hidden">
                     {file.stats.map.map((e, i) => (
-                      <div key={i} className="flex-1" style={{ backgroundColor: `hsl(var(--crypto-cyan) / ${Math.max(0.05, e / 8)})` }} title={`${e.toFixed(2)} bit`} />
+                      <div key={i} className="flex-1" style={{ backgroundColor: `hsl(var(--crypto-blue) / ${Math.max(0.05, e / 8)})` }} title={`${e.toFixed(2)} bit`} />
                     ))}
                   </div>
                 </div>
@@ -210,7 +210,7 @@ export function WalletAnalyzer() {
               <div className="space-y-3">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                   <div className="p-2 rounded bg-muted/30"><div className="font-display text-crypto-green">{satToBtc(totals.balance)}</div><div className="text-[10px] text-muted-foreground">Guthaben BTC</div></div>
-                  <div className="p-2 rounded bg-muted/30"><div className="font-display text-crypto-cyan">{satToBtc(totals.received)}</div><div className="text-[10px] text-muted-foreground">Empfangen BTC</div></div>
+                  <div className="p-2 rounded bg-muted/30"><div className="font-display text-crypto-blue">{satToBtc(totals.received)}</div><div className="text-[10px] text-muted-foreground">Empfangen BTC</div></div>
                   <div className="p-2 rounded bg-muted/30"><div className="font-display">{totals.used}/{reports.length}</div><div className="text-[10px] text-muted-foreground">Benutzt</div></div>
                   <div className="p-2 rounded bg-muted/30"><div className={`font-display ${healthColor}`}>{totals.health.score}/100</div><div className="text-[10px] text-muted-foreground">Gesundheit</div></div>
                 </div>
@@ -225,7 +225,7 @@ export function WalletAnalyzer() {
                   {reports.filter(r => r.txCount > 0 || reports.length <= 10).map(r => (
                     <div key={r.address} className="p-2 rounded border border-border/50 text-[10px] space-y-1">
                       <div className="flex justify-between gap-2">
-                        <a href={`https://mempool.space/address/${r.address}`} target="_blank" rel="noreferrer" className="font-mono break-all text-crypto-cyan hover:underline">{r.address}</a>
+                        <a href={`https://mempool.space/address/${r.address}`} target="_blank" rel="noreferrer" className="font-mono break-all text-crypto-blue hover:underline">{r.address}</a>
                         <Badge variant="outline" className="text-[9px] shrink-0">{r.type}</Badge>
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 text-muted-foreground">

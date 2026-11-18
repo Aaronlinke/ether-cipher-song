@@ -45,6 +45,7 @@ import { NexusMathExplorer } from './NexusMathExplorer';
 import { ApexForensics } from './ApexForensics';
 import { RealityRadar } from './RealityRadar';
 import { LogisticMapSim, ShannonEntropySim, BirthdayAttackSim } from './InteractiveSimulations';
+import { WalletAnalyzer } from '@/components/WalletAnalyzer';
 import { KangarooEstimator } from './Lab/KangarooEstimator';
 import { VanityForge } from './Lab/VanityForge';
 import { SegwitTaprootLab } from './Lab/SegwitTaprootLab';
@@ -122,13 +123,14 @@ export function TimeMachine({ onBack }: TimeMachineProps) {
         <TabsContent value="lab" className="mt-6 space-y-6">
           <div className="bg-crypto-green/5 border border-crypto-green/20 rounded-lg p-4">
             <h3 className="text-sm font-display text-crypto-green uppercase tracking-wider mb-1">
-              Labor — 10 Werkzeuge
+              Labor — 11 Werkzeuge
             </h3>
             <p className="text-[10px] text-muted-foreground">
               Aufwandsschätzung, Adressformate, Schlüsselteilung, Signaturen, Zahlentheorie und
               Zufallsprüfung — alles rechnet echt im Browser.
             </p>
           </div>
+          <WalletAnalyzer />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <KangarooEstimator />
             <VanityForge />
