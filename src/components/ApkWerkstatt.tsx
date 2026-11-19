@@ -24,7 +24,7 @@ export function ApkWerkstatt() {
   const previewUrl = useMemo(() => {
     if (!entry) return null;
     const f = files.find(x => x.path === entry)!;
-    return URL.createObjectURL(new Blob([f.data], { type: 'text/html' }));
+    return URL.createObjectURL(new Blob([f.data as BlobPart], { type: 'text/html' }));
   }, [entry, files]);
   useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, [previewUrl]);
 
@@ -72,7 +72,7 @@ export function ApkWerkstatt() {
       const r = await buildApk(cfg, files, id);
       if (result) URL.revokeObjectURL(result.url);
       const name = `${cfg.appName.replace(/[^\w-]+/g, '-').toLowerCase()}-${cfg.versionName}.apk`;
-      setResult({ url: URL.createObjectURL(new Blob([r.apk], { type: 'application/vnd.android.package-archive' })), name, size: r.apk.length, entry: r.entry, count: r.fileCount, skipped: r.skipped });
+      setResult({ url: URL.createObjectURL(new Blob([r.apk as BlobPart], { type: 'application/vnd.android.package-archive' })), name, size: r.apk.length, entry: r.entry, count: r.fileCount, skipped: r.skipped });
     } catch (e) { setError((e as Error).message); } finally { setBusy(null); }
   }
 

@@ -26,7 +26,7 @@ const CRC = (() => { const t = new Uint32Array(256); for (let i = 0; i < 256; i+
 export function crc32(d: Uint8Array) { let c = 0xffffffff; for (let i = 0; i < d.length; i++) c = CRC[(c ^ d[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
 
 // ---------- SHA-256 (WebCrypto)
-const sha256 = async (d: Uint8Array) => new Uint8Array(await crypto.subtle.digest('SHA-256', d));
+const sha256 = async (d: Uint8Array) => new Uint8Array(await crypto.subtle.digest("SHA-256", d as BufferSource));
 const b64 = (d: Uint8Array) => { let s = ''; for (const x of d) s += String.fromCharCode(x); return btoa(s); };
 const toBin = (d: Uint8Array) => { let s = ''; for (let i = 0; i < d.length; i += 8192) s += String.fromCharCode(...d.subarray(i, i + 8192)); return s; };
 const fromBin = (s: string) => { const o = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) o[i] = s.charCodeAt(i); return o; };
