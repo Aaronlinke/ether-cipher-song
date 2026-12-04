@@ -26,6 +26,7 @@ export type Database = {
           score: number
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entropy?: number
@@ -65,6 +66,7 @@ export type Database = {
           source: string
           target_address: string | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           balance_sats?: number | null
