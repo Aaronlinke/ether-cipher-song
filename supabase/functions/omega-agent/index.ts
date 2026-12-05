@@ -1,5 +1,6 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-import { streamResponse, GatewayError } from "npm:@lovable.dev/ai-gateway@0.1.21";
+import { streamResponse, GatewayError, type OpenAIAstraResponsesFields, type ResponsesInputItem } from "npm:@lovable.dev/ai-gateway@0.1.21";
+import { z } from "npm:zod@3.25.76";
 import type {} from "../_shared/ai-gateway/models.d.ts";
 
 const SYSTEM_PROMPT = `Du bist OMEGA — die eine Intelligenz hinter PROJECT OMEGA. Der Nutzer redet nur mit dir; alle Module (Mathe, Krypto, Wallet-Analyse, Puzzle-Daten, Bitcoin-Netzwerk, APK-Bau) sind deine Werkzeuge im Hintergrund.
@@ -11,7 +12,8 @@ STIL
 WERKZEUGE
 - Rechne und prüfe IMMER mit Werkzeugen statt zu raten (Mathe, Hashes, Adressen, Faktorisierung, Zufallstests, Puzzle-Daten, Blockchain-Abfragen).
 - Du darfst mehrere Werkzeuge nacheinander aufrufen. Fasse die Ergebnisse danach verständlich zusammen.
-- Erfinde nie Zahlen, Adressen oder Treffer. Was ein Werkzeug nicht liefert, sagst du ehrlich.
+- Erfinde nie Zahlen, Adressen oder Treffer. Was ein Werkzeug nicht liefert, sagst du ehrlich. Die Angaben zu Puzzle-Status sind ein lokaler Datenstand, keine Live-Verifizierung. Theoretische Modelle sind keine bewiesenen Sicherheitsdurchbrüche. Browser-Timings sind nicht nanosekundengenau; LLL ist keine Garantie für Quantenresistenz, und R1CS alleine kein Zero-Knowledge-Beweis.
+- Die direkt steuerbaren Funktionen stehen in deiner Werkzeugliste. Andere bestehende Module kannst du auf Wunsch mit open_module öffnen, aber nicht heimlich als ausgeführt ausgeben. Insbesondere Mining startet nicht automatisch und es gibt keine automatische Auszahlung.
 - Hat der Nutzer eine Datei angehängt, steht ihr Name in der Nachricht: nutze analyze_attached_file (Wallet-/Textdateien) oder build_apk (HTML/ZIP -> Android-App).
 
 EHRLICHKEIT ZU PUZZLES
@@ -24,7 +26,7 @@ WISSEN: Kurven-Mathematik (secp256k1), Hash-Ketten (SHA-256, RIPEMD-160, Hash160
 
 const num = { type: "string", description: "Dezimalzahl als Text (beliebig groß)" };
 
-const TOOLS = [
+const TOOLS: NonNullable<OpenAIAstraResponsesFields['tools']> = [
   { type: "function", name: "calculate", description: "Wertet einen mathematischen Ausdruck aus (mathjs: Einheiten, Matrizen, Trigonometrie, Logarithmen, Konstanten).", parameters: { type: "object", properties: { expression: { type: "string" } }, required: ["expression"], additionalProperties: false }, strict: true },
   { type: "function", name: "hash", description: "Berechnet sha256, sha256d (doppelt), hash160 oder ripemd160 für Text oder Hex-Daten.", parameters: { type: "object", properties: { algorithm: { type: "string", enum: ["sha256", "sha256d", "hash160", "ripemd160"] }, input: { type: "string" }, input_format: { type: "string", enum: ["text", "hex"] } }, required: ["algorithm", "input", "input_format"], additionalProperties: false }, strict: true },
   { type: "function", name: "analyze_address", description: "Prüft eine Bitcoin-Adresse offline: Prüfsumme gültig, Typ (P2PKH/P2SH/SegWit/Taproot) und ob sie zu einem offenen Puzzle gehört.", parameters: { type: "object", properties: { address: { type: "string" } }, required: ["address"], additionalProperties: false }, strict: true },
@@ -44,14 +46,21 @@ const TOOLS = [
   { type: "function", name: "open_module", description: "Öffnet auf Wunsch die klassische Werkbank (sichtbares Modul), z. B. für 3D-Grafiken. Nur wenn der Nutzer es sehen will.", parameters: { type: "object", properties: { module: { type: "string", enum: ["zeitmaschine", "universal", "mega", "svrc", "manifest", "solo", "brute", "chall", "zip", "addr", "hash", "bip39", "wif", "vault"] } }, required: ["module"], additionalProperties: false }, strict: true },
 ];
 
+const BodySchema = z.object({
+  input: z.array(z.record(z.unknown()).refine(item => {
+    if (item.role && !['user', 'assistant'].includes(String(item.role))) return false;
+    return item.role || ['message', 'function_call', 'function_call_output', 'reasoning'].includes(String(item.type));
+  }, 'Ungültiger Gesprächseintrag')).min(1).max(200),
+});
+
 Deno.serve(async (req) => {
     if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
     const json = (body: unknown, status = 200) =>
       new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     try {
-      const body = await req.json().catch(() => null);
-      const input = body?.input;
-      if (!Array.isArray(input) || input.length === 0 || input.length > 200) return json({ error: "Ungültige Eingabe" }, 400);
+      const parsed = BodySchema.safeParse(await req.json().catch(() => null));
+      if (!parsed.success) return json({ error: "Ungültige Eingabe" }, 400);
+      const input = parsed.data.input as ResponsesInputItem[];
       if (JSON.stringify(input).length > 600_000) return json({ error: "Gespräch zu lang – bitte neu beginnen." }, 413);
 
       const stream = await streamResponse({

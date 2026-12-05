@@ -100,7 +100,7 @@ const tools: Record<string, Tool> = {
 
   async derive_keys({ private_key }) {
     const { hex, fromWif } = parsePrivateKey(str(private_key));
-    const out: Record<string, unknown> = { eingabe_format: fromWif ? 'WIF' : 'Hex', private_key_hex: hex };
+    const out: Record<string, unknown> = { eingabe_format: fromWif ? 'WIF' : 'Hex' };
     const comp = await privateKeyToAddress(hex, true);
     const unc = await privateKeyToAddress(hex, false);
     out.public_key_komprimiert = privateKeyToPublicKey(hex, true);
@@ -228,7 +228,7 @@ const tools: Record<string, Tool> = {
       datei: r.name, groesse_bytes: r.size, format: r.format, verschluesselt: r.encrypted,
       private_daten_vorhanden: r.privateMaterial, // nur Anzahl, nie Inhalt
       datensatz_typen: r.records, adressen_gefunden: r.addresses.slice(0, 30), xpubs: r.xpubs.slice(0, 10),
-      descriptors: r.descriptors.slice(0, 5), entropie_bit_pro_byte: r.stats.entropy.toFixed(3), warnungen: r.warnings,
+      descriptor_anzahl: r.descriptors.length, entropie_bit_pro_byte: r.stats.entropy.toFixed(3), warnungen: r.warnings,
     };
   },
 
