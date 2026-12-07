@@ -10,6 +10,7 @@ const modules = {
   svrc: lazy(() => import('./SVRCCrypto').then(m => ({ default: m.SVRCCrypto }))),
   manifest: lazy(() => import('./ManifestationEngine').then(m => ({ default: m.ManifestationEngine }))),
   solo: lazy(() => import('./SoloMiner').then(m => ({ default: m.SoloMiner }))),
+  rxminer: lazy(() => import('./RandomXMiner').then(m => ({ default: m.RandomXMiner }))),
   brute: lazy(() => import('./BruteForceCalculator').then(m => ({ default: m.BruteForceCalculator }))),
   chall: lazy(() => import('./CryptoChallenges').then(m => ({ default: m.CryptoChallenges }))),
   zip: lazy(() => import('./ZipRunner').then(m => ({ default: m.ZipRunner }))),

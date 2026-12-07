@@ -99,7 +99,7 @@ export type Permission = 'camera' | 'microphone' | 'location';
 export interface BuildConfig {
   appName: string; packageId: string; versionName: string; versionCode: number;
   orientation: 'auto' | 'portrait' | 'landscape'; fullscreen: boolean; permissions: Permission[];
-  usbDebug: boolean; allowInternet: boolean; iconText: string; iconBg: string; iconFg: string; iconImage?: Blob | null;
+  usbDebug: boolean; allowInternet: boolean; cleartext?: boolean; iconText: string; iconBg: string; iconFg: string; iconImage?: Blob | null;
 }
 const PERMS: Record<Permission, string[]> = {
   camera: ['android.permission.CAMERA'],
@@ -122,7 +122,7 @@ export function buildManifest(cfg: BuildConfig): Uint8Array {
   const app: Record<string, V> = {
     'android:theme': { ref: isLight(cfg.iconBg) ? 0x0103012c : 0x01030129 }, 'android:label': cfg.appName,
     'android:icon': { ref: 0x7f010000 }, 'android:allowBackup': false, 'android:hardwareAccelerated': true,
-    'android:usesCleartextTraffic': false,
+    'android:usesCleartextTraffic': !!cfg.cleartext,
   };
   if (cfg.usbDebug) app['android:debuggable'] = true;
   return encodeAxml(el('manifest', {
